@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finalizar Compra</title>
+
+  <link rel="stylesheet" href="/libreria_output/css/checkout.css">
+</head>
+<body>
+
+  <main class="checkout">
+
+    <div class="checkout__card">
+
+      <h1 class="checkout__title">Finalizar Compra 🛒</h1>
+
+      <div class="checkout__total">
+  Total a pagar:
+  <span id="total-precio">$0</span>
+</div>
+
+      <form id="checkout-form" class="checkout__form">
+
+        <!-- Nombre -->
+        <div class="form__group">
+          <label for="nombre">Nombre completo</label>
+          <input 
+            type="text"
+            id="nombre"
+            placeholder="Ingresa tu nombre"
+            required
+          >
+        </div>
+
+        <!-- Dirección -->
+        <div class="form__group">
+          <label for="direccion">Dirección de la casa</label>
+          <input 
+            type="text"
+            id="direccion"
+            placeholder="Ej: Calle 10 #20-30"
+            required
+          >
+        </div>
+
+        <!-- Método de pago -->
+        <div class="form__group">
+          <label for="metodo">Método de pago</label>
+
+          <select id="metodo" required>
+            <option value="">Selecciona un método</option>
+            <option value="Tarjeta de crédito">
+              Tarjeta de crédito
+            </option>
+            <option value="Tarjeta de débito">
+              Tarjeta de débito
+            </option>
+          </select>
+        </div>
+
+        <!-- Número de tarjeta -->
+        <div class="form__group">
+          <label for="tarjeta">Número de tarjeta</label>
+
+          <input
+            type="text"
+            id="tarjeta"
+            maxlength="19"
+            placeholder="XXXX XXXX XXXX XXXX"
+            required
+          >
+        </div>
+
+        
+
+        <!-- Botón -->
+        <button type="submit" class="checkout__btn">
+          Confirmar Compra
+        </button>
+
+      </form>
+
+    </div>
+
+  </main>
+
+  <script src="/libreria_output/js/checkout.js"></script>
+</body>
+</html>
