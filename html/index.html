@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PageTurn — Librería Virtual</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       HEADER
+  ═══════════════════════════════════════ -->
+  <header class="header">
+    <div class="header__logo">
+      <span class="header__logo-icon">📚</span>
+      PageTurn
+      <span class="header__logo-sub">librería</span>
+    </div>
+
+    <div class="header__search-wrap">
+      <span class="header__search-icon">🔍</span>
+      <input
+        class="header__search"
+        type="text"
+        id="search-input"
+        placeholder="Buscar libros, mangas, cuadernos…"
+        autocomplete="off"
+      />
+    </div>
+
+    <button class="header__cart-btn" id="cart-toggle-btn" aria-label="Abrir carrito">
+      🛒 Carrito
+      <span class="header__cart-badge" id="cart-count">0</span>
+    </button>
+  </header>
+
+
+  <!-- ═══════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════ -->
+  <section class="hero">
+    <div class="hero__text">
+      <h1 class="hero__title">Tu rincón de lectura<br />favorito, ahora digital</h1>
+      <p class="hero__desc">
+        Libros, mangas y cuadernos cuidadosamente seleccionados.
+        Encuentra tu próxima historia.
+      </p>
+      <div class="hero__badges">
+        <span class="hero__badge">🚚 Envío gratis +$80.000</span>
+        <span class="hero__badge">🔒 Pago seguro</span>
+        <span class="hero__badge">🔄 Devoluciones</span>
+      </div>
+    </div>
+
+    <div class="hero__stats">
+      <div class="hero__stat">
+        <span class="hero__stat-num">+120</span>
+        <span class="hero__stat-lbl">Títulos</span>
+      </div>
+      <div class="hero__stat">
+        <span class="hero__stat-num">3</span>
+        <span class="hero__stat-lbl">Categorías</span>
+      </div>
+      <div class="hero__stat">
+        <span class="hero__stat-num">4.8 ⭐</span>
+        <span class="hero__stat-lbl">Valoración</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       FILTROS
+       data-cat debe coincidir con Producto._categoria:
+       "all" | "libro" | "manga" | "cuaderno"
+  ═══════════════════════════════════════ -->
+  <nav class="filters" aria-label="Filtros de categoría">
+    <button class="filters__btn active" data-cat="all">
+      📦 Todos <span class="filters__count" id="count-all">9</span>
+    </button>
+    <button class="filters__btn" data-cat="libro">
+      📖 Libros <span class="filters__count" id="count-libro">0</span>
+    </button>
+    <button class="filters__btn" data-cat="manga">
+      📗 Mangas <span class="filters__count" id="count-manga">0</span>
+    </button>
+    <button class="filters__btn" data-cat="cuaderno">
+      📓 Cuadernos <span class="filters__count" id="count-cuaderno">0</span>
+    </button>
+  </nav>
+
+
+  <!-- ═══════════════════════════════════════
+       MAIN: CATÁLOGO + CARRITO
+  ═══════════════════════════════════════ -->
+  <div class="layout">
+
+    <!-- CATÁLOGO: las tarjetas las genera Tienda.js -->
+    <main class="catalog" aria-label="Catálogo de productos">
+      <h2 class="section-title">Catálogo</h2>
+      <div class="catalog__grid" id="catalog-grid">
+        <!-- Generado dinámicamente por Tienda._crearCard() -->
+      </div>
+    </main>
+
+    <!-- CARRITO SIDEBAR: los items los genera Carrito._crearElementoItem() -->
+    <aside class="sidebar" id="cart-sidebar" aria-label="Carrito de compras">
+      <div class="cart">
+
+        <div class="cart__header">
+          <span class="cart__title">🛍️ Mi carrito</span>
+          <button class="cart__clear-btn" id="vaciar-btn">Vaciar</button>
+        </div>
+
+        <div class="cart__items" id="cart-items">
+          <!-- Estado vacío (Carrito.renderizar lo oculta si hay items) -->
+          <div class="cart__empty" id="cart-empty">
+            <span class="cart__empty-icon">🛒</span>
+            Tu carrito está vacío.<br />¡Agrega tu primer libro!
+          </div>
+          <!-- Los .cart__item se insertan aquí por Carrito.renderizar() -->
+        </div>
+
+        <div class="cart__footer">
+          <div class="cart__row">
+            <span>Subtotal</span>
+            <span id="subtotal">$0</span>
+          </div>
+          <div class="cart__row">
+            <span>Envío</span>
+            <span class="cart__free">Gratis</span>
+          </div>
+          <div class="cart__total">
+            <span class="cart__total-lbl">Total</span>
+            <span class="cart__total-val" id="total-val">$0</span>
+          </div>
+          <button class="cart__checkout-btn">
+            💳 Finalizar compra
+          </button>
+        </div>
+
+      </div>
+    </aside>
+
+  </div><!-- /layout -->
+
+
+  <!-- ═══════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="footer__logo">📚 PageTurn</div>
+    <div class="footer__team">Hackathon Front 1 · Equipo PageTurn · 2025</div>
+    <div class="footer__roles">
+      <span class="footer__role">Developer</span>
+      <span class="footer__role">Designer</span>
+      <span class="footer__role">Product Owner</span>
+    </div>
+  </footer>
+
+
+  <!-- ═══════════════════════════════════════
+       TOAST NOTIFICACIÓN
+  ═══════════════════════════════════════ -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toast-msg">Producto agregado</span>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════
+       SCRIPTS — orden de carga obligatorio:
+       1. Clases base (sin dependencias)
+       2. Clases que dependen de otras
+       3. Datos
+       4. Punto de entrada
+  ═══════════════════════════════════════ -->
+  <script src="../js/Producto.js"></script>    <!-- 1a. Clase abstracta base     -->
+  <script src="../js/Productos.js"></script>   <!-- 1b. Libro, Manga, Novela…    -->
+  <script src="../js/ItemCarrito.js"></script> <!-- 1c. Ítem del carrito         -->
+  <script src="../js/Carrito.js"></script>     <!-- 2a. Depende de Producto      -->
+  <script src="../js/Catalogo.js"></script>    <!-- 2b. Depende de Producto      -->
+  <script src="../js/Compra.js"></script>      <!-- 2c. Independiente            -->
+  <script src="../js/Tienda.js"></script>      <!-- 2d. Depende de todo lo anterior -->
+  <script src="../js/datos.js"></script>       <!-- 3.  Instancias del catálogo  -->
+  <script src="../js/app.js"></script>         <!-- 4.  Bootstrap de la app      -->
+</body>
+</html>
