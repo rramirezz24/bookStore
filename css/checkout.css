@@ -1,0 +1,97 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family: Arial, Helvetica, sans-serif;
+  background:#f4f4f4;
+  min-height:100vh;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.checkout{
+  width:100%;
+  padding:20px;
+}
+
+.checkout__card{
+  max-width:500px;
+  margin:auto;
+
+  background:white;
+  padding:35px;
+
+  border-radius:16px;
+
+  box-shadow:0 10px 25px rgba(0,0,0,.1);
+}
+
+.checkout__title{
+  text-align:center;
+  margin-bottom:30px;
+  color:#333;
+}
+
+.checkout__form{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.form__group{
+  display:flex;
+  flex-direction:column;
+}
+
+.form__group label{
+  margin-bottom:8px;
+  font-weight:bold;
+  color:#444;
+}
+
+.form__group input,
+.form__group select{
+  padding:14px;
+
+  border:1px solid #ccc;
+  border-radius:10px;
+
+  font-size:16px;
+}
+
+.form__group input:focus,
+.form__group select:focus{
+  outline:none;
+  border-color:#4CAF50;
+}
+
+.checkout__btn{
+  padding:15px;
+  border:none;
+
+  border-radius:12px;
+
+  background:#4CAF50;
+  color:white;
+
+  font-size:16px;
+  font-weight:bold;
+
+  cursor:pointer;
+
+  transition:.3s;
+}
+
+.checkout__btn:hover{
+  background:#43a047;
+}
+
+<div class="checkout__total">
+  Total a pagar:
+  <span id="total-precio">$0</span>
+</div>
